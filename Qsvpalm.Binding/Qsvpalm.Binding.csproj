@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Qsv.props" />
+
+  <PropertyGroup>
+    <TargetFramework>$(QsvAndroidTargetFramework)</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Binds the QazSmartVision Palm SDK AAR (self-contained, models inside) to a C# namespace. -->
+    <AndroidLibrary Include="qsvpalm.aar" Bind="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The iOS bridge is compiled into the app via Ios.targets, never into this Android binding. -->
+    <Compile Remove="IosNative.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- The iOS SDK xcframework and the bridge framework (built from the Swift files) for the app. -->
+    <QsvIosSdk>$(MSBuildThisFileDirectory)QSVPalm.xcframework</QsvIosSdk>
+    <QsvBridgeFramework>$(MSBuildProjectDirectory)/obj/qsvpalm-ios/$(RuntimeIdentifier)/QsvpalmMauiBridge.framework</QsvBridgeFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)IosNative.cs" Link="Platforms/iOS/IosNative.cs" />
+    <NativeReference Include="$(QsvIosSdk)" Kind="Framework" />
+    <NativeReference Include="$(QsvBridgeFramework)" Kind="Framework" />
+  </ItemGroup>
+  <Target Name="BuildQsvpalmIosBridge" BeforeTargets="_ExpandNativeReferences"
+          Inputs="@(QsvBridgeSource);$(MSBuildThisFileDirectory)Bridge.swift;$(MSBuildThisFileDirectory)QsvpalmBackend.swift;$(MSBuildThisFileDirectory)QsvpalmCameraController.swift;$(MSBuildThisFileDirectory)build-bridge.sh"
+          Outputs="$(QsvBridgeFramework)/QsvpalmMauiBridge">
+    <Exec Command="bash &quot;$(MSBuildThisFileDirectory)build-bridge.sh&quot; &quot;$(QsvIosSdk)&quot; &quot;$(QsvBridgeFramework)&quot; $(RuntimeIdentifier)" IgnoreStandardErrorWarningFormat="true" />
+  </Target>
+</Project>
