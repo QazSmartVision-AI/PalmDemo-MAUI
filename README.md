@@ -130,7 +130,7 @@ If the license check fails, `PalmService.LoadAsync` throws, and the exception's 
 - A device with Android 7.0 (API 24) or later, or iOS 16 or later
 
 The SDK runs on Android (arm64-v8a, armeabi-v7a, x86, x86_64), iOS devices (arm64) and the iOS Simulator (arm64).
-The x86 and x86_64 libraries have not been tested yet. The live camera needs a real device.
+The live camera needs a real device.
 
 ## Build and run
 
